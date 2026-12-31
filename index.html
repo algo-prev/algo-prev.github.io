@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>储能EMS算法体系与实践 · EMS Docs</title>
+<meta name="description" content="储能EMS算法体系与实践：覆盖 SOC/SOE/SOP 状态估算、一次调频与 AGC 二次调频、AVC 自动电压控制、新能源功率预测、能量管理与经济调度、构网型与微网离网控制，按场站实际工况校核，附完整章节结构。" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#05060b" />
+<link rel="canonical" href="https://algo-prev.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="EMS Docs" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:title" content="储能EMS算法体系与实践 · EMS Docs" />
+<meta property="og:description" content="从 SOC/SOE/SOP 状态估算到一次调频、AGC 二次调频、AVC 电压控制与能量管理经济调度，按场站真实工况校核的储能 EMS 算法体系，附完整章节结构。" />
+<meta property="og:url" content="https://algo-prev.github.io/" />
+<meta property="og:image" content="https://algo-prev.github.io/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="储能EMS算法体系与实践 · 10年行业经验校核" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="储能EMS算法体系与实践 · EMS Docs" />
+<meta name="twitter:description" content="从 SOC/SOE/SOP 状态估算到一次调频、AGC 二次调频、AVC 电压控制与能量管理经济调度，按场站真实工况校核的储能 EMS 算法体系。" />
+<meta name="twitter:image" content="https://algo-prev.github.io/og.png" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<link rel="stylesheet" href="style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://algo-prev.github.io/#website",
+      "url": "https://algo-prev.github.io/",
+      "name": "EMS Docs",
+      "description": "储能EMS算法体系与实践，10年行业经验校核",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://algo-prev.github.io/#org",
+      "name": "EMS Docs",
+      "url": "https://algo-prev.github.io/",
+      "description": "储能 EMS 算法学习资料与课程，按场站实际工况校核。",
+      "sameAs": ["https://www.xiaohongshu.com/user/profile/668dc875000000000f036a82"]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://algo-prev.github.io/#page",
+      "url": "https://algo-prev.github.io/",
+      "name": "储能EMS算法体系与实践",
+      "isPartOf": { "@id": "https://algo-prev.github.io/#website" },
+      "about": "储能 EMS 算法：SOC/SOE/SOP 状态估算、一次调频、AGC 二次调频、AVC 电压控制、功率预测、能量管理与经济调度、构网型与微网控制",
+      "inLanguage": "zh-CN"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<canvas id="bolt" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-avatar" aria-hidden="true"><span class="brand-ring"></span><img id="brandAvatar" alt="" /></span>
+    <span class="brand-text">
+      <strong id="brandName">EMS Docs</strong>
+    </span>
+  </div>
+  <p class="subtitle" id="subtitle">10年行业经验校核</p>
+</header>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1 class="title" id="title">储能EMS算法体系与实践</h1>
+    <p class="lede" id="lede">从 SOC/SOE/SOP 状态估算，到一次调频、AGC 二次调频、AVC 电压控制与能量管理经济调度——按场站真实工况校核的储能 EMS 算法体系。</p>
+
+    <div class="stats" id="stats">
+      <div class="stat"><b data-stat="collections">0</b><span>门课程</span></div>
+      <div class="stat-sep" aria-hidden="true"></div>
+      <div class="stat"><b data-stat="docs">0</b><span>篇章节</span></div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="cta hidden" id="cta" target="_blank" rel="noopener">
+        <svg class="xhs-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="23" height="23" rx="6.4" fill="#FF2442"/>
+          <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
+          <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>获取完整课程</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="sales hidden" id="sales" aria-label="真实成交记录">
+      <div class="sales-total" id="salesTotal"></div>
+      <div class="sales-lanes" id="salesLanes"></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <button class="expand-all hidden" id="expandAll" type="button">展开全部章节</button>
+    <div class="switch" id="switch" role="tablist" aria-label="视图切换">
+      <button class="on" data-view="grid" role="tab" aria-selected="true">卡片</button>
+      <button data-view="list" role="tab" aria-selected="false">全部章节</button>
+    </div>
+  </div>
+
+  <section id="grid" class="grid" aria-label="课程卡片"></section>
+  <section id="list" class="catalog hidden" aria-label="全部章节"></section>
+
+  <p class="empty hidden" id="empty"></p>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <strong>EMS Docs</strong>
+      <p class="foot-tag">储能EMS算法体系与实践 · 10 年行业经验校核</p>
+      <p class="foot-meta">内容更新 <time id="updatedAt">—</time> · 共 <span id="footStats">—</span></p>
+    </div>
+    <div class="foot-contact">
+      <div class="foot-actions">
+        <a class="foot-link" id="xhsLink" target="_blank" rel="noopener">
+          <svg class="xhs-mark" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="23" height="23" rx="6.4" fill="#FF2442"/>
+            <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
+            <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>小红书主页</span>
+        </a>
+        <button class="foot-link" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12v7.2A1.8 1.8 0 0 0 5.8 21h12.4A1.8 1.8 0 0 0 20 19.2V12M12 3v12M7.6 7.4 12 3l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="shareLabel">分享本页</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="foot-note">本站为储能 EMS 算法学习资料整理，内容按公开规程与场站实际工况校核，仅供学习参考，不构成任何工程实施或并网依据；实际项目请以设备手册、电网规程与并网检测报告为准。</p>
+</footer>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="课程章节" inert>
+  <div class="drawer-head">
+    <div class="drawer-cover" id="drawerCover"></div>
+    <button class="drawer-close" id="drawerClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-title-row">
+      <span class="drawer-icon" id="drawerIcon"></span>
+      <div>
+        <h2 id="drawerTitle"></h2>
+        <p class="drawer-meta" id="drawerMeta"></p>
+      </div>
+    </div>
+    <p class="drawer-desc" id="drawerDesc"></p>
+    <ol class="chapters" id="chapters"></ol>
+    <a class="drawer-cta hidden" id="drawerCta">
+      <svg class="xhs-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="23" height="23" rx="6.4" fill="#FF2442"/>
+        <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
+        <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span id="drawerCtaLabel">获取完整课程</span>
+    </a>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
