@@ -92,7 +92,7 @@
           <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
           <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <span>获取完整课程</span>
+        <span>完整课程</span>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -129,14 +129,20 @@
     </div>
     <div class="foot-contact">
       <div class="foot-actions">
-        <a class="foot-link" id="xhsLink" target="_blank" rel="noopener">
-          <svg class="xhs-mark" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-            <rect x="0.5" y="0.5" width="23" height="23" rx="6.4" fill="#FF2442"/>
-            <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
-            <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span>小红书主页</span>
-        </a>
+        <div class="xhs-wrap">
+          <a class="foot-link" id="xhsLink" target="_blank" rel="noopener" aria-describedby="xhsPop">
+            <svg class="xhs-mark" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <rect x="0.5" y="0.5" width="23" height="23" rx="6.4" fill="#FF2442"/>
+              <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
+              <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>小红书主页</span>
+          </a>
+          <div class="xhs-pop" id="xhsPop">
+            <img src="rednote.avif" alt="电网叭叭酱 小红书二维码与账号" width="300" height="397" loading="lazy" decoding="async" />
+            <p class="xhs-pop-tip">扫码或点击按钮，在小红书找到我</p>
+          </div>
+        </div>
         <button class="foot-link" id="shareBtn" type="button">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 12v7.2A1.8 1.8 0 0 0 5.8 21h12.4A1.8 1.8 0 0 0 20 19.2V12M12 3v12M7.6 7.4 12 3l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="shareLabel">分享本页</span>
@@ -171,7 +177,7 @@
         <rect x="6.1" y="5.2" width="11.8" height="13.6" rx="2.1" fill="#fff"/>
         <path d="M8.9 9.2h6.2M8.9 12.2h6.2M8.9 15.2h3.8" fill="none" stroke="#FF2442" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <span id="drawerCtaLabel">获取完整课程</span>
+      <span id="drawerCtaLabel">完整课程</span>
     </a>
   </div>
 </aside>

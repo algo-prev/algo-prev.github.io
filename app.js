@@ -155,7 +155,7 @@ function renderHero(data) {
   }
 
   const cta = site.cta || {};
-  const ctaLabel = cta.label || '获取完整课程';
+  const ctaLabel = cta.label || '完整课程';
   const hasCta = Boolean(cta.href);
   const ctaNode = $('cta');
   const drawerCta = $('drawerCta');
@@ -176,7 +176,7 @@ function renderHero(data) {
     }
   } else {
     const xhs = $('xhsLink');
-    if (xhs) xhs.classList.add('hidden');
+    if (xhs) (xhs.closest('.xhs-wrap') || xhs).classList.add('hidden');
   }
   ctaNode.classList.toggle('hidden', !hasCta);
   drawerCta.classList.toggle('hidden', !hasCta);
@@ -249,7 +249,7 @@ function renderSales(sales) {
   if (total) {
     total.textContent = '';
     total.appendChild(el('i', 'live-dot'));
-    total.appendChild(el('span', 'live-txt', '来自学员的真实订单'));
+    total.appendChild(el('span', 'live-txt', '学员真实订单'));
     total.appendChild(el('span', 'live-tag', 'LIVE'));
   }
 
@@ -496,6 +496,45 @@ function bindUI() {
   });
 
   bindShare();
+  bindXhsPop();
+}
+
+function bindXhsPop() {
+  const link = $('xhsLink');
+  const pop = $('xhsPop');
+  if (!link || !pop) return;
+  const hoverable = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const close = () => pop.classList.remove('on');
+  const place = () => {
+    const pad = 12;
+    const anchor = link.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    let edge = Math.min(anchor.right, window.innerWidth - pad);
+    if (edge - width < pad) edge = pad + width;
+    pop.style.right = Math.round(anchor.right - edge) + 'px';
+  };
+  link.addEventListener('pointerenter', place);
+  link.addEventListener('focus', place);
+  window.addEventListener('resize', () => {
+    if (pop.classList.contains('on')) place();
+  });
+  link.addEventListener('click', (e) => {
+    if (hoverable()) return;
+    if (pop.classList.contains('on')) return;
+    e.preventDefault();
+    place();
+    pop.classList.add('on');
+  });
+  document.addEventListener('click', (e) => {
+    if (pop.contains(e.target) || link.contains(e.target)) return;
+    close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pop.classList.contains('on')) {
+      close();
+      link.focus();
+    }
+  });
 }
 
 function bindShare() {
