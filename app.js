@@ -235,11 +235,18 @@ function makeSaleChip(sale) {
   return chip;
 }
 
+// @AI_GENERATED
 function renderSales(sales) {
   const box = $('sales');
   const lanes = $('salesLanes');
   const total = $('salesTotal');
   if (!box || !lanes) return;
+  if (new URLSearchParams(location.search).get('hideSales') === '1') {
+    box.classList.add('hidden');
+    lanes.textContent = '';
+    if (total) total.textContent = '';
+    return;
+  }
   const items = (sales && sales.items) || [];
   if (!items.length) {
     box.classList.add('hidden');
@@ -275,6 +282,7 @@ function renderSales(sales) {
 
   box.classList.remove('hidden');
 }
+// @AI_GENERATED: end
 
 function coverImg(course, cls, alt, lazy) {
   const img = el('img', cls);
